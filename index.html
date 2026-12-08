@@ -22,32 +22,102 @@
   a{color:var(--ink)}
   a:hover{color:var(--accent)}
   a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-  .wrap{max-width:840px;margin:0 auto;padding:0 24px}
-  header.wrap{padding-top:40px}
-  .logo{display:block;width:150px;height:auto}
-  h1,h2{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
-  h1{font-size:clamp(34px,5.4vw,46px);margin:6px 0 18px}
-  h2{font-size:clamp(28px,4.2vw,36px);margin:0 0 16px}
-  h3{font-family:var(--sans);font-weight:700;font-size:22px;margin:18px 0 10px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .logo{display:block;width:130px;height:auto}
+  h1,h2{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+  h1{font-size:clamp(38px,5.6vw,68px)}
+  h2{font-size:clamp(28px,3.4vw,42px);margin:0 0 18px}
+  h3{font-family:var(--sans);font-weight:700;font-size:21px;margin:0 0 10px}
   p{margin:0 0 12px}
-  section{padding:28px 0 8px}
-  .lead{font-size:18px}
-  .cta-links p{margin:0 0 10px}
-  .cta-links a{text-decoration:none;border-bottom:1px solid transparent}
-  .cta-links a:hover{border-bottom-color:currentColor}
-  figure{margin:16px 0 0}
-  figure img{display:block;width:100%;height:auto}
-  .steps h3{margin-top:16px}
-  table.prices{border-collapse:collapse;margin:8px 0 4px;font-weight:700;min-width:min(100%,460px)}
-  table.prices th,table.prices td{text-align:left;padding:9px 22px 9px 0;border-bottom:1px solid var(--line)}
-  table.prices thead th{border-bottom:2px solid var(--ink)}
-  .faq h3{font-size:18px;margin:20px 0 8px}
-  .contact-line a{text-decoration:none}
-  .contact-line a:hover{text-decoration:underline}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  .lead{font-size:19px;color:var(--ink-soft)}
   .small{font-size:14px}
+  section{padding:72px 0}
+  .muted-band{background:#F1EBDC}
+  img{display:block;max-width:100%;height:auto}
+  .rounded{border-radius:10px;overflow:hidden}
+
+  /* Header */
+  .site-header{padding-top:24px;padding-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .site-nav{display:flex;align-items:center;gap:28px;font-size:16px}
+  .site-nav a{text-decoration:none}
+  .site-nav a:not(.btn):hover{text-decoration:underline}
+
+  /* Buttons */
+  .btn{display:inline-block;font:700 16px/1 var(--sans);padding:15px 22px;border-radius:6px;border:2px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.secondary{background:transparent;color:var(--ink)}
+  .btn.secondary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .btn.small-btn{padding:11px 16px;font-size:15px}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+  /* Hero */
+  .hero{padding:24px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end;margin-bottom:40px}
+  .hero-grid .lead{margin:0}
+  .hero img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 40%}
+
+  /* Two-column split */
+  .split{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+  .split p:last-child{margin-bottom:0}
+  .towns{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:20px 0 0;padding:0}
+  .towns li{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:700}
+
+  /* Together rows */
+  .feature{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;margin-top:40px}
+  .feature.reverse{grid-template-columns:1fr 1.5fr}
+  .feature.reverse figure{order:2}
+  .feature figure{margin:0}
+  .feature img{width:100%}
+
+  /* Steps */
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px;counter-reset:step}
+  .step{border-top:2px solid var(--ink);padding-top:20px;counter-increment:step}
+  .step::before{content:counter(step,decimal-leading-zero);display:block;font-family:var(--serif);font-weight:700;font-size:34px;color:var(--accent);margin-bottom:8px}
+
+  /* Prices */
+  table.prices{border-collapse:collapse;width:100%;font-size:18px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+  table.prices th,table.prices td{text-align:left;padding:16px 22px;border-bottom:1px solid var(--line)}
+  table.prices thead th{background:var(--ink);color:var(--bg);font-size:15px;border-bottom:0}
+  table.prices tbody tr:last-child th,table.prices tbody tr:last-child td{border-bottom:0}
+  table.prices td{font-weight:700}
+
+  /* Info pair */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:36px}
+  .card h2{font-size:clamp(26px,2.6vw,32px)}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px;margin-top:28px}
+  .faq-item{border-top:1px solid var(--line);padding:22px 0 10px}
+  .faq-item h3{font-size:18px;margin-bottom:8px}
+
+  /* Contact */
+  .contact{background:var(--ink);color:var(--bg);border-radius:14px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .contact h2{color:var(--bg)}
+  .contact p{color:#DCE6E3}
+  .contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+  .contact .btn.secondary{background:transparent;color:var(--bg)}
+  .contact .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .contact .actions{margin-top:0;flex-direction:column;align-items:stretch;text-align:center}
+
+  .hero-grid>*,.split>*,.feature>*,.pair>*,.faq-grid>*,.contact>*{min-width:0}
+  .contact .btn{overflow-wrap:anywhere;line-height:1.3}
+
+  @media (max-width:860px){
+    .wrap{padding:0 20px}
+    section{padding:48px 0}
+    .site-nav a:not(.btn){display:none}
+    .hero-grid,.split,.feature,.feature.reverse,.pair,.faq-grid,.contact{grid-template-columns:1fr;gap:24px}
+    .feature.reverse figure{order:0}
+    .steps-grid{grid-template-columns:1fr;gap:24px}
+    .hero img{aspect-ratio:16/9}
+    .card,.contact{padding:28px}
+    table.prices th,table.prices td{padding:12px 14px}
+  }
 
   /* Footer */
-  footer{margin-top:48px;border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px}
+  footer{margin-top:0;border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px}
   footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px}
   footer nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
   footer button.linklike{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
@@ -63,9 +133,6 @@
   .policy-body h3{font-size:17px;margin:20px 0 6px}
   .policy-body .meta{font-size:14px;margin-top:12px}
   .policy-body ul{padding-left:20px;margin:0 0 12px}
-  .btn{font:700 15px/1 var(--sans);padding:12px 18px;border-radius:4px;border:2px solid var(--ink);cursor:pointer;background:var(--ink);color:var(--bg)}
-  .btn.secondary{background:transparent;color:var(--ink)}
-  .btn:hover{filter:brightness(1.1)}
   .close{font:700 26px/1 var(--sans);background:none;border:0;color:var(--ink);cursor:pointer;padding:4px 8px}
 
   /* Cookie banner */
@@ -81,93 +148,150 @@
 </head>
 <body>
 
-<header class="wrap">
+<header class="wrap site-header">
   <a href="#" aria-label="Clyde Companions home"><img class="logo" src="assets/logo.png" alt="Clyde Companions" width="150" height="94"></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#together">Visits</a>
+    <a href="#how">How it works</a>
+    <a href="#prices">Prices</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn small-btn" href="tel:+447763198634">Call 07763 198634</a>
+  </nav>
 </header>
 
-<main class="wrap">
-  <section style="padding-top:4px">
-    <h1>Companionship visits in Inverclyde</h1>
-    <p class="lead">Clyde Companions offers friendly visits at home and in the community in Kilmacolm, Inverkip, Gourock, Greenock and Port Glasgow. A game of cards, a favourite walk or a catch-up over tea. You choose how we spend the time.</p>
-    <div class="cta-links">
-      <p><a href="tel:+447763198634">Call 07763 198634</a></p>
-      <p><a href="#prices">See visit prices</a></p>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Kilmacolm · Inverkip · Gourock · Greenock · Port Glasgow</p>
+          <h1>Companionship visits in Inverclyde</h1>
+        </div>
+        <div>
+          <p class="lead">Clyde Companions offers friendly visits at home and in the community in Kilmacolm, Inverkip, Gourock, Greenock and Port Glasgow. A game of cards, a favourite walk or a catch-up over tea. You choose how we spend the time.</p>
+          <div class="actions">
+            <a class="btn" href="tel:+447763198634">Call 07763 198634</a>
+            <a class="btn secondary" href="#prices">See visit prices</a>
+          </div>
+        </div>
+      </div>
+      <figure class="rounded" style="margin:0"><img src="assets/hero-cards.jpg" alt="An older woman and her companion laughing over a game of cards and mugs of tea at a kitchen table" width="1500" height="577"></figure>
     </div>
-    <figure><img src="assets/hero-cards.jpg" alt="An older woman and her companion laughing over a game of cards and mugs of tea at a kitchen table" width="1500" height="577"></figure>
   </section>
 
-  <section id="areas">
-    <h2>Where do we offer companionship?</h2>
-    <p>We visit people in Kilmacolm, Inverkip, Gourock, Greenock and Port Glasgow. Arrange regular company at home or ask a companion to join you at a local group or social event.</p>
+  <section id="areas" class="muted-band">
+    <div class="wrap split">
+      <h2>Where do we offer companionship?</h2>
+      <div>
+        <p class="lead">We visit people in Kilmacolm, Inverkip, Gourock, Greenock and Port Glasgow. Arrange regular company at home or ask a companion to join you at a local group or social event.</p>
+        <ul class="towns" aria-label="Towns we cover">
+          <li>Kilmacolm</li><li>Inverkip</li><li>Gourock</li><li>Greenock</li><li>Port Glasgow</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <section id="together">
-    <h2>What would you like to do together?</h2>
-    <figure><img src="assets/walk.jpg" alt="An older man and a companion smiling on a waterside walk" width="1500" height="536" loading="lazy"></figure>
-    <h3>At home or on a favourite walk</h3>
-    <p>If you’ve been spending more time on your own than you’d like, a regular visit can give you something to look forward to. Read together, bring out a board game, share a hobby or head out for a stroll.</p>
-    <figure><img src="assets/community.jpg" alt="Older women chatting over tea with a companion at a community coffee morning" width="1500" height="518" loading="lazy"></figure>
-    <h3>Out in your community</h3>
-    <p>Fancy a coffee morning, a local group or a social event? We can go along together. If a family member usually keeps you company, a social visit can also give them time for themselves.</p>
+    <div class="wrap">
+      <h2>What would you like to do together?</h2>
+      <div class="feature">
+        <figure class="rounded"><img src="assets/walk.jpg" alt="An older man and a companion smiling on a waterside walk" width="1500" height="536" loading="lazy"></figure>
+        <div>
+          <h3>At home or on a favourite walk</h3>
+          <p>If you’ve been spending more time on your own than you’d like, a regular visit can give you something to look forward to. Read together, bring out a board game, share a hobby or head out for a stroll.</p>
+        </div>
+      </div>
+      <div class="feature reverse">
+        <figure class="rounded"><img src="assets/community.jpg" alt="Older women chatting over tea with a companion at a community coffee morning" width="1500" height="518" loading="lazy"></figure>
+        <div>
+          <h3>Out in your community</h3>
+          <p>Fancy a coffee morning, a local group or a social event? We can go along together. If a family member usually keeps you company, a social visit can also give them time for themselves.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section id="how" class="steps">
-    <h2>How a first visit works</h2>
-    <p>Start with a conversation about what would make a visit enjoyable for you.</p>
-    <h3>Get in touch</h3>
-    <p>Call or email with your town, your interests and the days that suit you. A family member is welcome to enquire with you.</p>
-    <h3>Plan it together</h3>
-    <p>We’ll discuss suitability, availability, visit length and the total price with you before you book.</p>
-    <h3>Settle in</h3>
-    <p>There’s time to get to know each other. You might start with a chat at home and talk about what you’d enjoy doing next time.</p>
+  <section id="how" class="muted-band">
+    <div class="wrap">
+      <h2>How a first visit works</h2>
+      <p class="lead">Start with a conversation about what would make a visit enjoyable for you.</p>
+      <div class="steps-grid">
+        <div class="step">
+          <h3>Get in touch</h3>
+          <p>Call or email with your town, your interests and the days that suit you. A family member is welcome to enquire with you.</p>
+        </div>
+        <div class="step">
+          <h3>Plan it together</h3>
+          <p>We’ll discuss suitability, availability, visit length and the total price with you before you book.</p>
+        </div>
+        <div class="step">
+          <h3>Settle in</h3>
+          <p>There’s time to get to know each other. You might start with a chat at home and talk about what you’d enjoy doing next time.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="prices">
-    <h2>Visits from £49</h2>
-    <p>Every visit lasts at least two hours, so there’s time to settle in and enjoy the company at your own pace. If you’d like longer, ask when arranging your visit.</p>
-    <table class="prices">
-      <thead><tr><th scope="col">Visit day</th><th scope="col">Two hours</th><th scope="col">Hourly rate</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Weekday</th><td>£49</td><td>£24.50</td></tr>
-        <tr><th scope="row">Weekend</th><td>£53</td><td>£26.50</td></tr>
-        <tr><th scope="row">Bank holiday</th><td>£69</td><td>£34.50</td></tr>
-      </tbody>
-    </table>
+    <div class="wrap split">
+      <div>
+        <h2>Visits from £49</h2>
+        <p>Every visit lasts at least two hours, so there’s time to settle in and enjoy the company at your own pace. If you’d like longer, ask when arranging your visit.</p>
+      </div>
+      <table class="prices">
+        <thead><tr><th scope="col">Visit day</th><th scope="col">Two hours</th><th scope="col">Hourly rate</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Weekday</th><td>£49</td><td>£24.50</td></tr>
+          <tr><th scope="row">Weekend</th><td>£53</td><td>£26.50</td></tr>
+          <tr><th scope="row">Bank holiday</th><td>£69</td><td>£34.50</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <section id="companions">
-    <h2>Our companions</h2>
-    <p>Our staff are members of Disclosure Scotland’s Protecting Vulnerable Groups (PVG) scheme. Clyde Companions is fully insured.</p>
-    <p>When you enquire, tell us about the interests you’d like to share and ask about the companion who would visit.</p>
+  <section style="padding-top:0">
+    <div class="wrap pair">
+      <div class="card" id="companions">
+        <h2>Our companions</h2>
+        <p>Our staff are members of Disclosure Scotland’s Protecting Vulnerable Groups (PVG) scheme. Clyde Companions is fully insured.</p>
+        <p>When you enquire, tell us about the interests you’d like to share and ask about the companion who would visit.</p>
+      </div>
+      <div class="card" id="suitability">
+        <h2>Would a visit suit you?</h2>
+        <p>Our visits are for people who manage their own personal care independently and would enjoy social company.</p>
+        <p>We don’t provide washing, dressing, toileting, medical or nursing care, medication administration, physical transfers, cleaning or other home-care tasks. For outings, please arrange your own transport.</p>
+      </div>
+    </div>
   </section>
 
-  <section id="suitability">
-    <h2>Would a visit suit you?</h2>
-    <p>Our visits are for people who manage their own personal care independently and would enjoy social company.</p>
-    <p>We don’t provide washing, dressing, toileting, medical or nursing care, medication administration, physical transfers, cleaning or other home-care tasks. For outings, please arrange your own transport.</p>
-  </section>
-
-  <section id="faq" class="faq">
-    <h2>Frequently asked questions</h2>
-    <h3>Which towns does Clyde Companions cover?</h3>
-    <p>We provide companionship visits in Kilmacolm, Inverkip, Gourock, Greenock and Port Glasgow, Inverclyde.</p>
-    <h3>How much does a two-hour companionship visit cost?</h3>
-    <p>A two-hour visit costs £49 on weekdays, £53 at weekends or £69 on bank holidays. Two hours is the minimum visit length.</p>
-    <h3>Can I pay for visits myself?</h3>
-    <p>Yes. You can self-fund your visits by booking directly with Clyde Companions and paying privately. We’ll confirm the price and how to pay before you book.</p>
-    <h3>Can I arrange a visit for a family member?</h3>
-    <p>Yes. Contact us together, or call to discuss what your relative would enjoy. We’ll talk through their preferences and whether social companionship suits their needs.</p>
-    <h3>Can my companion drive me to an activity?</h3>
-    <p>We can accompany you at an activity or on a walk. We don’t drive clients or provide transport, so please arrange any travel you need.</p>
-    <h3>Can I have regular visits?</h3>
-    <p>Yes. Tell us which days and times you prefer and we’ll discuss availability with you.</p>
+  <section id="faq" class="muted-band">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item"><h3>Which towns does Clyde Companions cover?</h3><p>We provide companionship visits in Kilmacolm, Inverkip, Gourock, Greenock and Port Glasgow, Inverclyde.</p></div>
+        <div class="faq-item"><h3>How much does a two-hour companionship visit cost?</h3><p>A two-hour visit costs £49 on weekdays, £53 at weekends or £69 on bank holidays. Two hours is the minimum visit length.</p></div>
+        <div class="faq-item"><h3>Can I pay for visits myself?</h3><p>Yes. You can self-fund your visits by booking directly with Clyde Companions and paying privately. We’ll confirm the price and how to pay before you book.</p></div>
+        <div class="faq-item"><h3>Can I arrange a visit for a family member?</h3><p>Yes. Contact us together, or call to discuss what your relative would enjoy. We’ll talk through their preferences and whether social companionship suits their needs.</p></div>
+        <div class="faq-item"><h3>Can my companion drive me to an activity?</h3><p>We can accompany you at an activity or on a walk. We don’t drive clients or provide transport, so please arrange any travel you need.</p></div>
+        <div class="faq-item"><h3>Can I have regular visits?</h3><p>Yes. Tell us which days and times you prefer and we’ll discuss availability with you.</p></div>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
-    <h2>Talk to us about a first visit</h2>
-    <p>Tell us where you live and what you’d like to do together.</p>
-    <p class="contact-line"><a href="tel:+447763198634">07763 198634</a> <a href="mailto:enquiries@clydecompanions.co.uk">enquiries@clydecompanions.co.uk</a></p>
-    <p class="small">Clyde Companions Limited · Inverclyde</p>
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Talk to us about a first visit</h2>
+          <p class="lead" style="color:#DCE6E3">Tell us where you live and what you’d like to do together.</p>
+          <p class="small" style="margin:0">Clyde Companions Limited · Inverclyde</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="tel:+447763198634">Call 07763 198634</a>
+          <a class="btn secondary" href="mailto:enquiries@clydecompanions.co.uk">enquiries@clydecompanions.co.uk</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
